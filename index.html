@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QazaqIT Academy — IT-курстар</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">Qazaq<span>IT</span> Academy</div>
+            <nav class="nav-links">
+                <a href="#courses" data-i18n="nav_courses">Курстар</a>
+                <a href="#calculator" data-i18n="nav_calc">Калькулятор</a>
+                <a href="#cabinet" data-i18n="nav_cabinet">Оқу прогресі</a>
+                <a href="#contact" data-i18n="nav_contact">Байланыс</a>
+            </nav>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="setLanguage('kk')">ҚАЗ</button>
+                <button class="lang-btn" onclick="setLanguage('ru')">РУС</button>
+                <button class="lang-btn" onclick="setLanguage('en')">ENG</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1 data-i18n="hero_title">Болашақ IT-мамандығын бүгін бастаңыз</h1>
+            <p data-i18n="hero_desc">Заманауи бағдарламалау, дизайн және деректер талдау курстары. Оқуды аяқтап, ресми сертификатқа ие болыңыз.</p>
+            <div class="hero-buttons">
+                <a href="#cabinet" class="btn btn-primary" data-i18n="hero_btn1">Курсқа тіркелу</a>
+                <a href="#calculator" class="btn btn-outline" data-i18n="hero_btn2">Бағасын есептеу</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="courses_title">Танымал IT-курстар</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="badge">3 ай</span>
+                    <h3>Frontend Web Development</h3>
+                    <p data-i18n="c1_desc">HTML, CSS, JavaScript және React арқылы заманауи веб-сайттар жасау.</p>
+                    <div class="price">45 000 ₸ <small data-i18n="per_month">/ айына</small></div>
+                    <button class="btn btn-primary w-100" onclick="selectCourse('Frontend Web Development', 45000)" data-i18n="btn_select">Таңдау</button>
+                </div>
+                <div class="card">
+                    <span class="badge">4 ай</span>
+                    <h3>Python & AI Негіздері</h3>
+                    <p data-i18n="c2_desc">Python бағдарламалау тілі, Telegram-боттар және жасанды интеллект модельдері.</p>
+                    <div class="price">55 000 ₸ <small data-i18n="per_month">/ айына</small></div>
+                    <button class="btn btn-primary w-100" onclick="selectCourse('Python & AI Негіздері', 55000)" data-i18n="btn_select">Таңдау</button>
+                </div>
+                <div class="card">
+                    <span class="badge">2 ай</span>
+                    <h3>UI/UX Web Design</h3>
+                    <p data-i18n="c3_desc">Figma бағдарламасында мобильді қосымшалар мен сайттардың дизайнын жобалау.</p>
+                    <div class="price">40 000 ₸ <small data-i18n="per_month">/ айына</small></div>
+                    <button class="btn btn-primary w-100" onclick="selectCourse('UI/UX Web Design', 40000)" data-i18n="btn_select">Таңдау</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-i18n="calc_title">Оқу құнын есептеу калькуляторы</h2>
+            <div class="calc-box">
+                <div class="form-group">
+                    <label data-i18n="calc_course">Курс бағыты:</label>
+                    <select id="calcCourse">
+                        <option value="45000">Frontend Web Development (45 000 ₸/ай)</option>
+                        <option value="55000">Python & AI Негіздері (55 000 ₸/ай)</option>
+                        <option value="40000">UI/UX Web Design (40 000 ₸/ай)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="calc_months">Оқу ұзақтығы (ай):</label>
+                    <select id="calcMonths">
+                        <option value="1">1 ай</option>
+                        <option value="3" selected>3 ай</option>
+                        <option value="6">6 ай</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="calc_format">Оқу форматы:</label>
+                    <select id="calcFormat">
+                        <option value="1" data-i18n="opt_online">Онлайн (100%)</option>
+                        <option value="1.2" data-i18n="opt_offline">Офлайн (+20%)</option>
+                    </select>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="studentDiscount">
+                    <label for="studentDiscount" data-i18n="calc_discount">Студенттік жеңілдік (-15%)</label>
+                </div>
+                <button class="btn btn-primary w-100" onclick="calculatePrice()" data-i18n="calc_btn">Бағаны есептеу</button>
+                
+                <div class="calc-result" id="calcResult">
+                    <span data-i18n="total_label">Жалпы сома:</span>
+                    <strong id="totalPrice">135 000 ₸</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cabinet" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="cab_title">Курсқа тіркелу және оқу прогресі</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 data-i18n="reg_title">1. Курсқа тіркелу</h3>
+                    <div class="form-group">
+                        <label data-i18n="lbl_fullname">Аты-жөніңіз (Сертификатқа жазылады):</label>
+                        <input type="text" id="studentName" placeholder="Мысалы: Әмірхан Құралай">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lbl_select_course">Курсты таңдаңыз:</label>
+                        <select id="enrollCourse">
+                            <option value="Frontend Web Development">Frontend Web Development</option>
+                            <option value="Python & AI Негіздері">Python & AI Негіздері</option>
+                            <option value="UI/UX Web Design">UI/UX Web Design</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="enrollStudent()" data-i18n="btn_enroll">Тіркелуді бастау</button>
+                </div>
+
+                <div class="card">
+                    <h3 data-i18n="prog_title">2. Оқу прогресі және Сертификат</h3>
+                    <p id="enrolledStatus" class="status-text" data-i18n="status_wait">Алдымен курсқа тіркеліңіз.</p>
+                    
+                    <div class="progress-wrapper">
+                        <div class="progress-bar" id="progressBar">0%</div>
+                    </div>
+
+                    <div class="modules-list" id="modulesList">
+                        <label><input type="checkbox" class="mod-check" onchange="updateProgress()" disabled> Модуль 1: Кіріспе және ортаны орнату</label>
+                        <label><input type="checkbox" class="mod-check" onchange="updateProgress()" disabled> Модуль 2: Негізгі синтаксис және құрылым</label>
+                        <label><input type="checkbox" class="mod-check" onchange="updateProgress()" disabled> Модуль 3: Практикалық тапсырмалар</label>
+                        <label><input type="checkbox" class="mod-check" onchange="updateProgress()" disabled> Модуль 4: Нақты жоба жасау</label>
+                        <label><input type="checkbox" class="mod-check" onchange="updateProgress()" disabled> Модуль 5: Қорытынды емтихан</label>
+                    </div>
+
+                    <button id="certBtn" class="btn btn-success w-100" onclick="generateCertificate()" disabled data-i18n="btn_cert">Сертификатты жүктеу (PNG)</button>
+                </div>
+            </div>
+
+            <div id="certContainer" class="cert-preview" style="display: none;">
+                <canvas id="certCanvas" width="800" height="560"></canvas>
+                <br>
+                <a id="downloadLink" class="btn btn-primary" download="Certificate_QazaqIT.png" data-i18n="btn_download">Суретті сақтау</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contact_title">Кері байланыс</h2>
+            <form class="calc-box" onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <label data-i18n="c_name">Атыңыз:</label>
+                    <input type="text" id="contactName" required placeholder="Атыңызды жазыңыз">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="c_phone">Телефон нөміріңіз:</label>
+                    <input type="tel" id="contactPhone" required placeholder="+7 (7__) ___-__-__">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="c_msg">Сұрағыңыз немесе өтінішіңіз:</label>
+                    <textarea id="contactMsg" rows="3" placeholder="Қай курс қызықтырады?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100" data-i18n="c_submit">Өтінім жіберу</button>
+                <p id="contactAlert" class="success-msg"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 QazaqIT Academy. Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            kk: {
+                nav_courses: "Курстар", nav_calc: "Калькулятор", nav_cabinet: "Оқу прогресі", nav_contact: "Байланыс",
+                hero_title: "Болашақ IT-мамандығын бүгін бастаңыз",
+                hero_desc: "Заманауи бағдарламалау, дизайн және деректер талдау курстары. Оқуды аяқтап, ресми сертификатқа ие болыңыз.",
+                hero_btn1: "Курсқа тіркелу", hero_btn2: "Бағасын есептеу",
+                courses_title: "Танымал IT-курстар", per_month: "/ айына", btn_select: "Таңдау",
+                c1_desc: "HTML, CSS, JavaScript және React арқылы заманауи веб-сайттар жасау.",
+                c2_desc: "Python бағдарламалау тілі, Telegram-боттар және жасанды интеллект модельдері.",
+                c3_desc: "Figma бағдарламасында мобильді қосымшалар мен сайттардың дизайнын жобалау.",
+                calc_title: "Оқу құнын есептеу калькуляторы", calc_course: "Курс бағыты:",
+                calc_months: "Оқу ұзақтығы (ай):", calc_format: "Оқу форматы:",
+                opt_online: "Онлайн (100%)", opt_offline: "Офлайн (+20%)",
+                calc_discount: "Студенттік жеңілдік (-15%)", calc_btn: "Бағаны есептеу", total_label: "Жалпы сома:",
+                cab_title: "Курсқа тіркелу және оқу прогресі", reg_title: "1. Курсқа тіркелу",
+                lbl_fullname: "Аты-жөніңіз (Сертификатқа жазылады):", lbl_select_course: "Курсты таңдаңыз:",
+                btn_enroll: "Тіркелуді бастау", prog_title: "2. Оқу прогресі және Сертификат",
+                status_wait: "Алдымен курсқа тіркеліңіз.", btn_cert: "Сертификатты шығару",
+                btn_download: "Сертификатты жүктеп алу (PNG)", contact_title: "Кері байланыс",
+                c_name: "Атыңыз:", c_phone: "Телефон нөміріңіз:", c_msg: "Сұрағыңыз:", c_submit: "Өтінім жіберу"
+            },
+            ru: {
+                nav_courses: "Курсы", nav_calc: "Калькулятор", nav_cabinet: "Прогресс обучения", nav_contact: "Контакты",
+                hero_title: "Начните IT-карьеру уже сегодня",
+                hero_desc: "Современные курсы программирования, дизайна и аналитики. Завершите обучение и получите официальный сертификат.",
+                hero_btn1: "Записаться на курс", hero_btn2: "Рассчитать стоимость",
+                courses_title: "Популярные IT-курсы", per_month: "/ в месяц", btn_select: "Выбрать",
+                c1_desc: "Создание современных веб-сайтов с помощью HTML, CSS, JavaScript и React.",
+                c2_desc: "Язык программирования Python, Telegram-боты и модели искусственного интеллекта.",
+                c3_desc: "Проектирование дизайна сайтов и мобильных приложений в программе Figma.",
+                calc_title: "Калькулятор стоимости обучения", calc_course: "Направление курса:",
+                calc_months: "Длительность (мес.):", calc_format: "Формат обучения:",
+                opt_online: "Онлайн (100%)", opt_offline: "Офлайн (+20%)",
+                calc_discount: "Студенческая скидка (-15%)", calc_btn: "Рассчитать цену", total_label: "Итоговая сумма:",
+                cab_title: "Регистрация и прогресс обучения", reg_title: "1. Регистрация на курс",
+                lbl_fullname: "ФИО (для сертификата):", lbl_select_course: "Выберите курс:",
+                btn_enroll: "Начать обучение", prog_title: "2. Прогресс и Сертификат",
+                status_wait: "Сначала зарегистрируйтесь на курс.", btn_cert: "Сгенерировать сертификат",
+                btn_download: "Скачать сертификат (PNG)", contact_title: "Обратная связь",
+                c_name: "Ваше имя:", c_phone: "Номер телефона:", c_msg: "Ваш вопрос:", c_submit: "Отправить заявку"
+            },
+            en: {
+                nav_courses: "Courses", nav_calc: "Calculator", nav_cabinet: "Study Progress", nav_contact: "Contact",
+                hero_title: "Start Your Future IT Career Today",
+                hero_desc: "Modern programming, design, and data analytics courses. Complete the modules and get an official certificate.",
+                hero_btn1: "Enroll Now", hero_btn2: "Calculate Price",
+                courses_title: "Popular IT Courses", per_month: "/ month", btn_select: "Select",
+                c1_desc: "Build modern responsive websites using HTML, CSS, JavaScript, and React.",
+                c2_desc: "Python programming language, Telegram bots, and Artificial Intelligence models.",
+                c3_desc: "Design user interfaces for mobile apps and websites in Figma.",
+                calc_title: "Tuition Fee Calculator", calc_course: "Course Track:",
+                calc_months: "Duration (months):", calc_format: "Study Format:",
+                opt_online: "Online (100%)", opt_offline: "Offline (+20%)",
+                calc_discount: "Student Discount (-15%)", calc_btn: "Calculate Price", total_label: "Total Amount:",
+                cab_title: "Course Enrollment & Progress", reg_title: "1. Course Registration",
+                lbl_fullname: "Full Name (for Certificate):", lbl_select_course: "Select Course:",
+                btn_enroll: "Start Learning", prog_title: "2. Study Progress & Certificate",
+                status_wait: "Please enroll in a course first.", btn_cert: "Generate Certificate",
+                btn_download: "Download Certificate (PNG)", contact_title: "Contact Us",
+                c_name: "Your Name:", c_phone: "Phone Number:", c_msg: "Your Question:", c_submit: "Send Request"
+            }
+        };
+
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+        }
+
+        function selectCourse(name, price) {
+            document.getElementById('calcCourse').value = price;
+            document.getElementById('enrollCourse').value = name;
+            calculatePrice();
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calculatePrice() {
+            const base = parseFloat(document.getElementById('calcCourse').value);
+            const months = parseInt(document.getElementById('calcMonths').value);
+            const format = parseFloat(document.getElementById('calcFormat').value);
+            const discount = document.getElementById('studentDiscount').checked ? 0.85 : 1;
+            const total = Math.round(base * months * format * discount);
+            document.getElementById('totalPrice').textContent = total.toLocaleString('ru-RU') + ' ₸';
+        }
+
+        let enrolledUser = "";
+        let enrolledCourseName = "";
+
+        function enrollStudent() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            if (!nameInput) {
+                alert("Аты-жөніңізді енгізіңіз / Введите ваше имя!");
+                return;
+            }
+            enrolledUser = nameInput;
+            enrolledCourseName = document.getElementById('enrollCourse').value;
+            document.getElementById('enrolledStatus').textContent = `Студент: ${enrolledUser} | Курс: ${enrolledCourseName}`;
+            document.querySelectorAll('.mod-check').forEach(cb => { cb.disabled = false; cb.checked = false; });
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const checks = document.querySelectorAll('.mod-check');
+            const checkedCount = Array.from(checks).filter(c => c.checked).length;
+            const percent = (checkedCount / checks.length) * 100;
+            const bar = document.getElementById('progressBar');
+            bar.style.width = percent + '%';
+            bar.textContent = percent + '%';
+            document.getElementById('certBtn').disabled = (percent < 100);
+        }
+
+        function generateCertificate() {
+            const canvas = document.getElementById('certCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 38px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('CERTIFICATE OF COMPLETION', 400, 120);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '20px Arial';
+            ctx.fillText('Осы сертификат сәтті аяқтағаны үшін беріледі:', 400, 180);
+
+            ctx.fillStyle = '#2563eb';
+            ctx.font = 'bold 36px Arial';
+            ctx.fillText(enrolledUser, 400, 250);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = '22px Arial';
+            ctx.fillText(`Курс: "${enrolledCourseName}"`, 400, 320);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '16px Arial';
+            ctx.fillText(`QazaqIT Academy • ${new Date().toLocaleDateString()}`, 400, 450);
+
+            document.getElementById('certContainer').style.display = 'block';
+            document.getElementById('downloadLink').href = canvas.toDataURL('image/png');
+        }
+
+        function submitContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            document.getElementById('contactAlert').textContent = `Рахмет, ${name}! Өтініміңіз сәтті қабылданды.`;
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
